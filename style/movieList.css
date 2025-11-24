@@ -1,0 +1,319 @@
+@charset "utf-8";
+
+*{
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+body{
+    color: #333;
+}
+/* 공통 */
+ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+a{
+    text-decoration: none;
+    color: rgb(107, 107, 107);
+    padding: 0 5px;
+}
+
+/* 컨테이너 */
+.container{
+    /* border: 1px solid red; */
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+button{
+    cursor: pointer;
+}
+
+/* header 파트-------------------------------- */
+.container .menubar_width{
+    padding-top: 20px;
+    /* height: 91px; */
+    background-color: #242424;
+}
+/* header01 */
+.container .header01{
+    /* border: 1px solid red; */
+    width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+ 
+}
+.container .header01 .header_left li a{
+    color: #fff;
+}
+.container .header01 .header_right li a{
+    color: #fff;
+}
+
+/* header02 */
+
+.container .header02 {
+    width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    /* 세로 중앙 정렬 */
+    align-items: center;
+}
+/* header02 아이콘 */
+.container .header02 .header02_left{
+    height: 55px;
+    /* padding-top: 17px; */
+    display: flex;
+    align-items: center;
+}
+.container .header02 .header02_left img{
+    margin-right: 15px;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    /* display: block; */
+}
+.container .header02 .header02_left .close_btn{
+    margin-right: 15px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    line-height: 22px;
+    color: #6f6f6f;
+    cursor: pointer;
+}
+.container .header02 .header02_left i{
+    margin-right: 15px;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+}
+.container .header02 .header02_right{
+    height: 55px;
+    /* padding-top: 17px; */
+    display: flex;
+    align-items: center;
+}
+.container .header02 .header02_right i{
+    margin-left: 15px;
+    color: #fff;
+    cursor: pointer;
+}
+.container .header02 .middle_container{
+    width: 100%;
+}
+.container .header02 .middle_container .header02_middle .menu{
+    display: flex;
+    justify-content: center;
+}
+.container .header02 .middle_container .header02_middle .menu .menubar a{
+    color: #fff;
+    position: relative;
+}
+.container .header02 .middle_container .header02_middle .menu .menubar{
+    display: inline-block;
+    width: 100px;
+    text-align: center;
+    
+    /* position: relative; */
+}
+.container .header02 .middle_container .header02_middle .menu .menubar > a.underline_active::before{
+    content: '';
+    width: 50px;
+    height: 2px;
+    background-color: #fff;
+    position: absolute;
+    bottom: 30px;
+    left: -20px;
+}
+.container .header02 .middle_container .header02_middle #mainLogo{
+    cursor: pointer;
+    padding: 0 30px;
+}
+.container .header02 .middle_container .header02_middle .menu span{
+    font-size: 15px;
+    padding-left: 25px;
+    color: white;
+}
+.container .header02 .middle_container .header02_middle .menu .menu_dropbox li span{
+    line-height: 40px;
+}
+.container .header02 .middle_container .header02_middle .menu span:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}
+.container .header02 .middle_container .header02_middle .menu #menu_dropbox0{
+    position: absolute;
+    /* left: 695px; */
+    z-index: 30;
+    display: none;
+}
+.container .header02 .middle_container .header02_middle .menu .menubar #menu_dropbox1{
+    position: absolute;
+    /* left: 280px; */
+    margin: 0 auto;
+    /* border: 1px solid orange; */
+    z-index: 31;
+    display: none;
+}
+.container .header02 .middle_container .header02_middle .menu #menu_dropbox2{
+    position: absolute;
+    /* left: 433px; */
+    z-index: 32;
+    display: none;
+}
+.container .header02 .middle_container .header02_middle .menu #menu_dropbox3{
+    position: absolute;
+    /* left: 644px; */
+    z-index: 33;
+    display: none;
+}
+.container .header02 .middle_container .header02_middle .menu #menu_dropbox5{
+    position: absolute;
+    /* left: 885px; */
+    z-index: 34;
+    display: none;
+}
+.container .header02 .middle_container .background_drop{
+    width: 100%;
+    height: 40px;
+    position: absolute;
+    z-index: 29;
+    left: 0;
+    background-color: rgba(48, 19, 105, 0.6);
+    display: none;
+}
+/* 돋보기 클릭시 나오는 화면 */
+.container .header02_searchClick{
+    width: 100%;
+    height: 380px;
+    /* border: 1px solid red; */
+    background-color: rgb(44, 18, 97);
+    padding: 50px;
+    display: none;
+    position: absolute;
+    z-index: 50;
+}
+/* toggle active */
+.container .header02_searchClick.search_active{
+    display: block;
+}
+.container .header02_searchClick .bookRank,.viewRank,.moviename,.rankNum{
+    color: #fff;
+}
+.container .header02_searchClick .bookRank{
+    padding-bottom: 3px;
+    border-bottom: 1px solid #fff;
+}
+.container .header02_searchClick .searchTitle{
+    display: flex;
+    width: 1100px;
+    text-align: center;
+    /* border: 1px solid rgb(0, 255, 17); */
+    margin: 0 auto;
+}
+/* 예매율순 클릭화면 */
+.container .header02_searchClick .searchContent .bookRankPart01{
+    display: block;
+}
+.container .header02_searchClick .searchContent .bookRankPart{
+    display: flex;
+    justify-content: space-between;
+    width: 1100px;
+    /* 세로 중앙 정렬 */
+    align-items: center;
+    /* border: 1px solid orange; */
+    margin: 0 auto;
+    margin-top: 30px;
+    
+}
+/* 관객순 클릭화면 */
+.container .header02_searchClick .searchContent .viewRankPart01{
+    display: none;
+}
+.container .header02_searchClick .searchContent .viewRankPart{
+    display: flex;
+    justify-content: space-between;
+    width: 1100px;
+    /* 세로 중앙 정렬 */
+    align-items: center;
+    /* border: 1px solid orange; */
+    /* gap: 50px; */
+    margin-top: 30px;
+    margin: 0 auto;
+    margin-top: 30px;
+    
+}
+.container .header02_searchClick .searchTitle{
+    font-size: 14px;
+    display: flex;
+    gap: 20px;
+}
+.container .header02_searchClick .searchTitle .viewRank:focus{
+    padding-bottom: 3px;
+    border-bottom: 1px solid #fff;
+}
+.container .header02_searchClick .searchContent .rank{
+    /* border: 1px solid pink; */
+    height: 214px;
+    width: 310px;
+}
+.container .header02_searchClick .searchContent .rank li{
+    line-height: 40px;
+    display: flex;
+}
+.container .header02_searchClick .searchContent .rank li .rankNum{
+    font-size: 25px;
+    font-weight: 300;
+    font-style: italic;
+    margin-right: 10px;
+}
+.container .header02_searchClick .searchContent .rank li .moviename{
+    font-size: 14px;
+    display: inline-block;
+}
+.container .header02_searchClick .searchContent .rank li .moviename:hover{
+    text-decoration: underline;
+}
+.container .header02_searchClick .searchContent .moviposter02{
+    width: 150px;
+    height: 214px;
+    border-radius: 5px;
+}
+.container .header02_searchClick .searchContent .searchPart{
+    /* border: 1px solid orange; */
+    width: 420px;
+    height: 60px;
+    border-bottom: 1px solid #fff;
+    margin-right: 120px;
+}
+.container .header02_searchClick .searchContent .searchPart input{
+    width: 360px;
+    height: 60px;   
+    background-color: transparent;
+    border: none;
+    color: #fff;
+}  
+.container .header02_searchClick .searchContent .searchPart input::placeholder{
+    color: #fff;
+    font-size: 18px;
+    padding-left: 10px;
+}
+.container .header02_searchClick .searchContent .searchPart input:focus{
+    outline: none;
+    caret-color:#fff;
+}
+.container .header02_searchClick .searchContent .searchPart input:focus::placeholder{
+    color: #727272;
+}
+.container .header02_searchClick .searchContent .searchPart .searching_icon{
+    text-align: center;
+    /* border: 1px solid orange; */
+    padding-left: 14px;
+}
